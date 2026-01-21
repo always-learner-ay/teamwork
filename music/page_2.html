@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>뮤직 에듀테크</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Hi+Melody&family=Nanum+Pen+Script&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary: #9575cd;
+            --accent: #ff8a50;
+            --bg: #faf7fd;
+            --brown: #6b5b8c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Jua', sans-serif;
+            background: linear-gradient(135deg, #f0e6f7, #e8d9f5, #f2e1f9);
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(10px, 2vh, 20px);
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 1000px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 0;
+        }
+
+        .title {
+            font-family: 'Hi Melody', cursive;
+            font-size: clamp(3rem, 7vh, 4rem);
+            color: var(--brown);
+            margin-bottom: clamp(5px, 1vh, 15px);
+            flex-shrink: 0;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2vh, 1.3rem);
+            color: var(--primary);
+            margin-bottom: clamp(15px, 3vh, 40px);
+            flex-shrink: 0;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(10px, 2vh, 25px);
+            margin-bottom: clamp(15px, 3vh, 40px);
+            flex: 1;
+            min-height: 0;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 20px;
+            padding: clamp(5px, 1vh, 10px);
+            box-shadow: 0 10px 30px rgba(149, 117, 205, 0.1);
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+            flex-grow: 1;
+            flex-shrink: 1;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(149, 117, 205, 0.2);
+        }
+
+        .tool-icon {
+            width: clamp(35px, 7vh, 50px);
+            height: clamp(35px, 7vh, 50px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.2rem, 3vh, 2rem);
+            color: white;
+            margin-bottom: clamp(4px, 1vh, 10px);
+            flex-shrink: 0;
+        }
+
+        .tool-title {
+            font-size: clamp(1.65rem, 3.8vh, 2.1rem);
+            color: var(--brown);
+            margin-bottom: 2px;
+            flex-shrink: 0;
+        }
+
+        .tool-desc {
+            font-family: 'Nanum Pen Script', cursive;
+            font-size: clamp(1.5rem, 3.3vh, 2rem);
+            color: #888;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: clamp(10px, 2vh, 15px) clamp(25px, 4vw, 40px);
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            font-family: 'Hi Melody', cursive;
+            font-size: clamp(1.3rem, 2.5vh, 1.6rem);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            align-self: center;
+            flex-shrink: 0;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+        }
+
+        /* Tool Specific Colors */
+        /* Tool Specific Colors - Adjusted for Visibility */
+        .color-1 {
+            background: linear-gradient(135deg, #FFB74D, #FF9800);
+            /* Lighter Orange */
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-2 {
+            background: linear-gradient(135deg, #64B5F6, #2196F3);
+            /* Lighter Blue */
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-3 {
+            background: linear-gradient(135deg, #FFF176, #FFD54F);
+            /* Yellow */
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-4 {
+            background: linear-gradient(135deg, #81C784, #4CAF50);
+            /* Soft Green */
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-5 {
+            background: linear-gradient(135deg, #BA68C8, #9C27B0);
+            /* Purple */
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-6 {
+            background: linear-gradient(135deg, #F06292, #E91E63);
+            /* Soft Pink */
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Music Notes Decoration -->
+    <div class="floating-notes">
+        <span class="note note-1">♪</span>
+        <span class="note note-2">♫</span>
+        <span class="note note-3">♩</span>
+        <span class="note note-3">♩</span>
+        <span class="note note-5">𝄞</span>
+        <span class="note note-6">♭</span>
+        <span class="note note-7">♯</span>
+        <span class="note note-8">𝄢</span>
+        <span class="note note-9">♪</span>
+        <span class="note note-10">♫</span>
+        <span class="note note-11">𝄐</span>
+        <span class="note note-12">♬</span>
+    </div>
+    <!-- Mouse Following Notes (Dynamic JS) -->
+    <div id="mouse-effect-container"></div>
+
+    <div class="container">
+        <h1 class="title"><i class="fas fa-music"></i> 뮤직 에듀테크</h1>
+        <p class="subtitle">신기한 도구를 통해 음악을 배워요!</p>
+
+        <div class="tools-grid">
+            <a href="https://musiclab.chromeexperiments.com/Song-Maker/" target="_blank" class="tool-card">
+                <div class="tool-icon color-1">🎼</div>
+                <div class="tool-title">Song Maker</div>
+                <div class="tool-desc">나만의 노래를 작곡해보세요</div>
+            </a>
+
+            <a href="https://musiclab.chromeexperiments.com/Shared-Piano/#AR8XNGn3p" target="_blank" class="tool-card">
+                <div class="tool-icon color-2">🎹</div>
+                <div class="tool-title">Shared Piano</div>
+                <div class="tool-desc">친구들과 함께 피아노 연주하기</div>
+            </a>
+
+            <a href="https://musiclab.chromeexperiments.com/Arpeggios/" target="_blank" class="tool-card">
+                <div class="tool-icon color-3">🎻</div>
+                <div class="tool-title">Arpeggios</div>
+                <div class="tool-desc">아름다운 아르페지오 연주</div>
+            </a>
+
+            <a href="https://musiclab.chromeexperiments.com/Rhythm/" target="_blank" class="tool-card">
+                <div class="tool-icon color-4">🥁</div>
+                <div class="tool-title">Rhythm</div>
+                <div class="tool-desc">귀여운 리듬 친구들</div>
+            </a>
+
+            <a href="https://musiclab.chromeexperiments.com/Sound-Waves/" target="_blank" class="tool-card">
+                <div class="tool-icon color-5">🌊</div>
+                <div class="tool-title">Sound Waves</div>
+                <div class="tool-desc">소리의 파동 눈으로 보기</div>
+            </a>
+
+            <a href="https://musiclab.chromeexperiments.com/Spectrogram/" target="_blank" class="tool-card">
+                <div class="tool-icon color-6">🌈</div>
+                <div class="tool-title">Spectrogram</div>
+                <div class="tool-desc">소리의 주파수 분석하기</div>
+            </a>
+        </div>
+
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> 메인으로 돌아가기
+        </a>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,134 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix ex:   <http://example.org/reading/> .
+
+############################
+# Ontology
+############################
+
+ex:ReadingOntology a owl:Ontology ;
+    rdfs:label "독서전략 분류 온톨로지"@ko .
+
+############################
+# 핵심 클래스
+############################
+
+ex:ReadingStrategy a owl:Class ;
+    rdfs:label "독서전략"@ko .
+
+ex:TextStructure a owl:Class ;
+    rdfs:label "텍스트 구조"@ko .
+
+ex:TextType a owl:Class ;
+    rdfs:label "텍스트 종류"@ko .
+
+ex:ReadingPurpose a owl:Class ;
+    rdfs:label "독서 목적"@ko .
+
+############################
+# 독서전략 하위 클래스
+############################
+
+ex:ActivatingPriorKnowledge a owl:Class ;
+    rdfs:label "배경지식 활성화"@ko ;
+    rdfs:subClassOf ex:ReadingStrategy .
+
+ex:Questioning a owl:Class ;
+    rdfs:label "질문 생성"@ko ;
+    rdfs:subClassOf ex:ReadingStrategy .
+
+ex:Predicting a owl:Class ;
+    rdfs:label "추론/예측"@ko ;
+    rdfs:subClassOf ex:ReadingStrategy .
+
+ex:Monitoring a owl:Class ;
+    rdfs:label "모니터링"@ko ;
+    rdfs:subClassOf ex:ReadingStrategy .
+
+ex:Summarizing a owl:Class ;
+    rdfs:label "요약/종합"@ko ;
+    rdfs:subClassOf ex:ReadingStrategy .
+
+############################
+# 텍스트 구조
+############################
+
+ex:Description a owl:Class ;
+    rdfs:label "서사"@ko ;
+    rdfs:subClassOf ex:TextStructure .
+
+ex:Sequence a owl:Class ;
+    rdfs:label "순서/과정"@ko ;
+    rdfs:subClassOf ex:TextStructure .
+
+ex:CauseEffect a owl:Class ;
+    rdfs:label "원인-결과"@ko ;
+    rdfs:subClassOf ex:TextStructure .
+
+ex:CompareContrast a owl:Class ;
+    rdfs:label "비교-대조"@ko ;
+    rdfs:subClassOf ex:TextStructure .
+
+ex:ProblemSolution a owl:Class ;
+    rdfs:label "문제-해결"@ko ;
+    rdfs:subClassOf ex:TextStructure .
+
+############################
+# 텍스트 종류
+############################
+
+ex:FactText a owl:Class ;
+    rdfs:label "사실"@ko ;
+    rdfs:subClassOf ex:TextType .
+
+ex:ArgumentText a owl:Class ;
+    rdfs:label "주장"@ko ;
+    rdfs:subClassOf ex:TextType .
+
+ex:LiteraryText a owl:Class ;
+    rdfs:label "감상"@ko ;
+    rdfs:subClassOf ex:TextType .
+
+ex:SocialText a owl:Class ;
+    rdfs:label "친교"@ko ;
+    rdfs:subClassOf ex:TextType .
+
+############################
+# 독서 목적
+############################
+
+ex:ForInformation a owl:Class ;
+    rdfs:label "정보 획득"@ko ;
+    rdfs:subClassOf ex:ReadingPurpose .
+
+ex:ForPersuasion a owl:Class ;
+    rdfs:label "설득 이해"@ko ;
+    rdfs:subClassOf ex:ReadingPurpose .
+
+ex:ForAppreciation a owl:Class ;
+    rdfs:label "감상"@ko ;
+    rdfs:subClassOf ex:ReadingPurpose .
+
+ex:ForRelationship a owl:Class ;
+    rdfs:label "관계 형성"@ko ;
+    rdfs:subClassOf ex:ReadingPurpose .
+
+############################
+# 객체 속성
+############################
+
+ex:usesTextStructure a owl:ObjectProperty ;
+    rdfs:label "텍스트 구조를 활용한다"@ko ;
+    rdfs:domain ex:ReadingStrategy ;
+    rdfs:range ex:TextStructure .
+
+ex:appliesToTextType a owl:ObjectProperty ;
+    rdfs:label "텍스트 종류에 적용된다"@ko ;
+    rdfs:domain ex:ReadingStrategy ;
+    rdfs:range ex:TextType .
+
+ex:hasReadingPurpose a owl:ObjectProperty ;
+    rdfs:label "독서 목적을 가진다"@ko ;
+    rdfs:domain ex:ReadingStrategy ;
+    rdfs:range ex:ReadingPurpose .

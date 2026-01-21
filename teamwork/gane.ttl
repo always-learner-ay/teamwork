@@ -1,0 +1,111 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/instructional-design#> .
+
+### 1. 온톨로지 스키마 정의 (RDFS/OWL)
+ex:InstructionalEvent rdf:type owl:Class ;
+    rdfs:label "가네의 수업사태 단계" .
+
+ex:Strategy rdf:type owl:Class ;
+    rdfs:label "수업/독서 전략" .
+
+ex:TeachingStrategy rdf:type owl:Class ;
+    rdfs:subClassOf ex:Strategy ;
+    rdfs:label "교사 비계설정 전략" .
+
+ex:ReadingStrategy rdf:type owl:Class ;
+    rdfs:subClassOf ex:Strategy ;
+    rdfs:label "학생 독서 전략" .
+
+ex:hasStepNumber rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:InstructionalEvent ;
+    rdfs:range xsd:integer .
+
+ex:appliesStrategy rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:InstructionalEvent ;
+    rdfs:range ex:Strategy .
+
+### 2. 수업사태별 인스턴스 및 전략 매핑
+
+## [1단계: 주의집중]
+ex:Step01 rdf:type ex:InstructionalEvent ;
+    ex:hasStepNumber 1 ;
+    rdfs:label "주의집중" ;
+    ex:appliesStrategy ex:TStrat_Interest, ex:RStrat_Brainstorming .
+
+ex:TStrat_Interest rdf:type ex:TeachingStrategy ; rdfs:label "흥미 유발하기, 시범" .
+ex:RStrat_Brainstorming rdf:type ex:ReadingStrategy ; rdfs:label "브레인스토밍" .
+
+## [2단계: 수업목표 제시]
+ex:Step02 rdf:type ex:InstructionalEvent ;
+    ex:hasStepNumber 2 ;
+    rdfs:label "수업목표 제시" ;
+    ex:appliesStrategy ex:TStrat_Goal, ex:RStrat_Purpose .
+
+ex:TStrat_Goal rdf:type ex:TeachingStrategy ; rdfs:label "학습목표 유지 및 세분화" .
+ex:RStrat_Purpose rdf:type ex:ReadingStrategy ; rdfs:label "독서목적 명료화" .
+
+## [3단계: 선행학습 상기]
+ex:Step03 rdf:type ex:InstructionalEvent ;
+    ex:hasStepNumber 3 ;
+    rdfs:label "선행학습 상기" ;
+    ex:appliesStrategy ex:TStrat_PriorKnowledge, ex:RStrat_KWL .
+
+ex:TStrat_PriorKnowledge rdf:type ex:TeachingStrategy ; rdfs:label "배경 지식의 활성화와 활용" .
+ex:RStrat_KWL rdf:type ex:ReadingStrategy ; rdfs:label "KWL(알고 있는 것 상기)" .
+
+## [4단계: 자극 자료 제시]
+ex:Step04 rdf:type ex:InstructionalEvent ;
+    ex:hasStepNumber 4 ;
+    rdfs:label "자극 자료 제시" ;
+    ex:appliesStrategy ex:TStrat_Modeling, ex:RStrat_Structure .
+
+ex:TStrat_Modeling rdf:type ex:TeachingStrategy ; rdfs:label "기대행동 시범보이기(모델링)" .
+ex:RStrat_Structure rdf:type ex:ReadingStrategy ; rdfs:label "텍스트 구조 파악(원인/결과, 서사 등)" .
+
+## [5단계: 학습 안내]
+ex:Step05 rdf:type ex:InstructionalEvent ;
+    ex:hasStepNumber 5 ;
+    rdfs:label "학습 안내" ;
+    ex:appliesStrategy ex:TStrat_DirectInstruction, ex:RStrat_GraphicOrganizer .
+
+ex:TStrat_DirectInstruction rdf:type ex:TeachingStrategy ; rdfs:label "직접적인 가르침 및 인지적 구조화" .
+ex:RStrat_GraphicOrganizer rdf:type ex:ReadingStrategy ; rdfs:label "그래픽 조직자 활용" .
+
+## [6단계: 성취수행 유도]
+ex:Step06 rdf:type ex:InstructionalEvent ;
+    ex:hasStepNumber 6 ;
+    rdfs:label "성취수행 유도" ;
+    ex:appliesStrategy ex:TStrat_Participation, ex:RStrat_ThinkAloud .
+
+ex:TStrat_Participation rdf:type ex:TeachingStrategy ; rdfs:label "학습자 참여 권유 및 단서 제공" .
+ex:RStrat_ThinkAloud rdf:type ex:ReadingStrategy ; rdfs:label "생각 말하기(Think-aloud)" .
+
+## [7단계: 피드백 제공]
+ex:Step07 rdf:type ex:InstructionalEvent ;
+    ex:hasStepNumber 7 ;
+    rdfs:label "피드백 제공" ;
+    ex:appliesStrategy ex:TStrat_Feedback, ex:RStrat_QAR .
+
+ex:TStrat_Feedback rdf:type ex:TeachingStrategy ; rdfs:label "피드백 주기 및 이해 명료화" .
+ex:RStrat_QAR rdf:type ex:ReadingStrategy ; rdfs:label "QAR(질문-답변 관계)" .
+
+## [8단계: 수행평가]
+ex:Step08 rdf:type ex:InstructionalEvent ;
+    ex:hasStepNumber 8 ;
+    rdfs:label "수행평가" ;
+    ex:appliesStrategy ex:TStrat_Assessment, ex:RStrat_Summary .
+
+ex:TStrat_Assessment rdf:type ex:TeachingStrategy ; rdfs:label "수행 평가 및 높은 단계 거리두기" .
+ex:RStrat_Summary rdf:type ex:ReadingStrategy ; rdfs:label "요약기법 적용" .
+
+## [9단계: 파지 및 전이 제고]
+ex:Step09 rdf:type ex:InstructionalEvent ;
+    ex:hasStepNumber 9 ;
+    rdfs:label "파지 및 전이 제고" ;
+    ex:appliesStrategy ex:TStrat_Transfer, ex:RStrat_CreativeReading .
+
+ex:TStrat_Transfer rdf:type ex:TeachingStrategy ; rdfs:label "연결된 담화 토론 및 지지 줄이기" .
+ex:RStrat_CreativeReading rdf:type ex:ReadingStrategy ; rdfs:label "창의적/비판적 읽기" .
